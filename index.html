@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eli Kestenbaum | Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio website for Eli Kestenbaum featuring projects, skills, and contact information."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --ek-bg: #f4f3ee;
+        --ek-ink: #0b1c26;
+        --ek-primary: #0f7b6c;
+        --ek-accent: #f2a541;
+        --ek-muted: #5f6f78;
+        --ek-card: rgba(255, 255, 255, 0.82);
+      }
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        color: var(--ek-ink);
+        background:
+          radial-gradient(circle at 14% 20%, #d3f0eb 0, rgba(211, 240, 235, 0) 30%),
+          radial-gradient(circle at 86% 12%, #fee7c7 0, rgba(254, 231, 199, 0) 28%),
+          radial-gradient(circle at 75% 75%, #d5deef 0, rgba(213, 222, 239, 0) 34%),
+          var(--ek-bg);
+      }
+
+      h1,
+      h2,
+      h3,
+      .navbar-brand {
+        font-family: "DM Serif Display", serif;
+        letter-spacing: 0.2px;
+      }
+
+      .navbar {
+        backdrop-filter: blur(10px);
+        background: rgba(244, 243, 238, 0.88);
+        border-bottom: 1px solid rgba(11, 28, 38, 0.08);
+      }
+
+      .hero {
+        min-height: 88vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-tag {
+        display: inline-block;
+        border: 1px solid rgba(15, 123, 108, 0.3);
+        background: rgba(15, 123, 108, 0.08);
+        color: #075046;
+        border-radius: 999px;
+        padding: 0.35rem 0.9rem;
+        font-weight: 500;
+        font-size: 0.92rem;
+      }
+
+      .display-4 {
+        line-height: 1.08;
+      }
+
+      .glass-card {
+        background: var(--ek-card);
+        border: 1px solid rgba(11, 28, 38, 0.1);
+        box-shadow: 0 10px 30px rgba(11, 28, 38, 0.08);
+        border-radius: 1rem;
+      }
+
+      .metric-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--ek-primary);
+        line-height: 1;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 2.5vw, 2.75rem);
+      }
+
+      .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #0f7b6c, #0b1c26);
+        color: #fff;
+        font-size: 2.2rem;
+        display: grid;
+        place-items: center;
+        font-family: "DM Serif Display", serif;
+      }
+
+      .project-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 35px rgba(11, 28, 38, 0.12);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: rgba(11, 28, 38, 0.06);
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+      }
+
+      .contact-item {
+        color: var(--ek-ink);
+        text-decoration: none;
+      }
+
+      .contact-item:hover {
+        color: var(--ek-primary);
+      }
+
+      .text-muted-custom {
+        color: var(--ek-muted);
+      }
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#mainNav">
+    <nav id="mainNav" class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand fs-3" href="#top">Eli Kestenbaum</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navContent"
+          aria-controls="navContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navContent" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <div class="container py-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="hero-tag mb-3">Beginner developer, actively learning and building</span>
+            <h1 class="display-4 mt-3 mb-3">I am learning web development by building real projects.</h1>
+            <p class="lead text-muted-custom">
+              I am Eli Kestenbaum. I have less than 1 year of experience and I am improving every week through
+              hands-on practice and small projects.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-lg btn-dark px-4" href="#projects">View My Work</a>
+              <a class="btn btn-lg btn-outline-dark px-4" href="#contact">Let's Connect</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card p-4">
+              <h2 class="h4 mb-3">Current Focus</h2>
+              <ul class="list-unstyled mb-0 d-grid gap-3">
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-lightning-charge-fill text-warning fs-4"></i>
+                  <span>Learning HTML, CSS, Bootstrap, and JavaScript fundamentals.</span>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-graph-up-arrow text-success fs-4"></i>
+                  <span>Building small projects to practice layout, responsiveness, and clean code.</span>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-people-fill text-primary fs-4"></i>
+                  <span>Growing confidence by sharing work, asking questions, and improving from feedback.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-3 text-center">
+          <div class="col-sm-4">
+            <div class="glass-card p-3">
+              <div class="metric-number">3</div>
+              <div class="text-muted-custom">Practice Projects Total</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="glass-card p-3">
+              <div class="metric-number">Less than 1</div>
+              <div class="text-muted-custom">Year of Experience</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="glass-card p-3">
+              <div class="metric-number">100%</div>
+              <div class="text-muted-custom">Growth Mindset</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-4">
+            <div class="glass-card p-4 text-center h-100">
+              <div class="avatar mx-auto mb-3">EK</div>
+              <h2 class="h3 mb-1">Eli Kestenbaum</h2>
+              <p class="text-muted-custom mb-0">Beginner Web Developer</p>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="glass-card p-4 p-lg-5">
+              <h2 class="section-title mb-3">About Me</h2>
+              <p class="mb-3">
+                I started learning programming because I enjoy solving problems and creating things on the web. I am
+                currently focused on building strong fundamentals and turning lessons into practical projects.
+              </p>
+              <p class="mb-4 text-muted-custom">
+                My goal is simple: keep improving, keep building, and become a developer who writes clean, useful, and
+                reliable code.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="chip"><i class="bi bi-code-square"></i> HTML/CSS</span>
+                <span class="chip"><i class="bi bi-phone"></i> Responsive Design</span>
+                <span class="chip"><i class="bi bi-bootstrap"></i> Bootstrap</span>
+                <span class="chip"><i class="bi bi-filetype-js"></i> JavaScript Basics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-5">
+      <div class="container">
+        <h2 class="section-title mb-4">My Beginner Projects</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card glass-card h-100 p-4">
+              <p class="text-uppercase text-muted-custom small mb-2">Learning Project</p>
+              <h3 class="h4">bootstrapdemo</h3>
+              <img
+                src="assets/project-portfolio.svg"
+                class="img-fluid rounded-3 mb-3 border"
+                alt="Screenshot placeholder for bootstrapdemo repository"
+              />
+              <p class="text-muted-custom">
+                A Bootstrap practice project where I worked on layouts, reusable components, and responsive design
+                basics.
+              </p>
+              <div class="d-flex gap-2 flex-wrap mb-3">
+                <span class="badge text-bg-dark">Bootstrap</span>
+                <span class="badge text-bg-secondary">CSS</span>
+                <span class="badge text-bg-success">Responsive UI</span>
+              </div>
+              <a href="https://github.com/rescuereli12/bootstrapdemo.git" target="_blank" rel="noopener" class="link-dark text-decoration-none">Open repository <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card glass-card h-100 p-4">
+              <p class="text-uppercase text-muted-custom small mb-2">Learning Project</p>
+              <h3 class="h4">activity1</h3>
+              <img
+                src="assets/project-todo.svg"
+                class="img-fluid rounded-3 mb-3 border"
+                alt="Screenshot placeholder for activity1 repository"
+              />
+              <p class="text-muted-custom">
+                One of my early coding activities focused on practicing core web development structure and foundational
+                coding habits.
+              </p>
+              <div class="d-flex gap-2 flex-wrap mb-3">
+                <span class="badge text-bg-dark">HTML</span>
+                <span class="badge text-bg-primary">CSS</span>
+                <span class="badge text-bg-warning">Practice</span>
+              </div>
+              <a href="https://github.com/rescuereli12/activity1.git" target="_blank" rel="noopener" class="link-dark text-decoration-none">Open repository <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card glass-card h-100 p-4">
+              <p class="text-uppercase text-muted-custom small mb-2">Learning Project</p>
+              <h3 class="h4">demo-ai-se-repo</h3>
+              <img
+                src="assets/project-landing.svg"
+                class="img-fluid rounded-3 mb-3 border"
+                alt="Screenshot placeholder for demo-ai-se-repo repository"
+              />
+              <p class="text-muted-custom">
+                A software engineering demo repository I use to explore project setup, coding workflow, and
+                AI-assisted development experiments.
+              </p>
+              <div class="d-flex gap-2 flex-wrap mb-3">
+                <span class="badge text-bg-dark">Software Engineering</span>
+                <span class="badge text-bg-danger">AI Tools</span>
+                <span class="badge text-bg-info">Experiments</span>
+              </div>
+              <a href="https://github.com/rescuereli12/demo-ai-se-repo.git" target="_blank" rel="noopener" class="link-dark text-decoration-none">Open repository <i class="bi bi-arrow-up-right"></i></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-5">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+              <h2 class="section-title mb-4">Learning Snapshot</h2>
+              <p class="mb-4 text-muted-custom">My current confidence levels as I continue to practice.</p>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1"><span>HTML &amp; CSS</span><span>65%</span></div>
+                <div class="progress" role="progressbar" aria-label="HTML and CSS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+                  <div class="progress-bar bg-dark" style="width: 65%"></div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1"><span>Bootstrap</span><span>60%</span></div>
+                <div class="progress" role="progressbar" aria-label="Bootstrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+                  <div class="progress-bar bg-success" style="width: 60%"></div>
+                </div>
+              </div>
+              <div class="mb-0">
+                <div class="d-flex justify-content-between mb-1"><span>JavaScript</span><span>50%</span></div>
+                <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <div class="progress-bar bg-warning" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+              <h2 class="section-title mb-4">What I Bring</h2>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-transparent px-0">
+                  <strong>Consistency:</strong> I show up, practice regularly, and keep improving step by step.
+                </li>
+                <li class="list-group-item bg-transparent px-0">
+                  <strong>Curiosity:</strong> I enjoy learning new tools and understanding how things work.
+                </li>
+                <li class="list-group-item bg-transparent px-0">
+                  <strong>Coachability:</strong> I apply feedback quickly and use it to level up my projects.
+                </li>
+                <li class="list-group-item bg-transparent px-0">
+                  <strong>Problem Solving:</strong> I break down challenges and keep working until they are solved.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-5">
+      <div class="container">
+        <div class="glass-card p-4 p-lg-5 text-center">
+          <h2 class="section-title mb-3">Let's Work Together</h2>
+          <p class="lead text-muted-custom mb-4">
+            I am open to beginner-friendly freelance work, internships, and collaboration opportunities.
+          </p>
+          <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a class="contact-item" href="mailto:elikestenbaum@icloud.com"><i class="bi bi-envelope"></i> elikestenbaum@icloud.com</a>
+            <a class="contact-item" href="https://github.com/rescuereli12" target="_blank" rel="noopener"><i class="bi bi-github"></i> github.com/rescuereli12</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-4">
+      <div class="container text-center text-muted-custom">
+        <small>Copyright 2026 Eli Kestenbaum. Built with Bootstrap 5.</small>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
